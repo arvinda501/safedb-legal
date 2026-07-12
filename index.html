@@ -3,40 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SafeDB Messaging — Legal</title>
+<title>City on Mouse Publication — Business Software, Built to Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-  h1 { font-size: 1.8em; margin-bottom: 0.2em; }
-  p.tagline { color: #666; margin-bottom: 2em; }
-  ul.links { list-style: none; padding: 0; }
-  ul.links li { margin: 0.8em 0; }
-  ul.links a {
-    display: inline-block;
-    padding: 10px 18px;
-    background: #f4f4f4;
-    border-radius: 6px;
-    text-decoration: none;
-    color: #1a5fb4;
-    font-weight: 600;
+  :root {
+    --ink: #141d33;
+    --ink-deep: #0d1526;
+    --parchment: #f3ecdc;
+    --cream: #ece3cf;
+    --muted: #a99f87;
+    --brass: #c99a3b;
+    --brass-dark: #8b6914;
+    --rule: #2a3654;
   }
-  ul.links a:hover { background: #e8e8e8; }
-  .footer { margin-top: 3em; color: #888; font-size: 0.9em; border-top: 1px solid #ddd; padding-top: 1em; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero { padding: 72px 0 56px; text-align: center; }
+  .seal {
+    width: 92px; height: 92px; margin: 0 auto 32px;
+    border: 2px solid var(--brass);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .seal::before {
+    content: "";
+    position: absolute; inset: 8px;
+    border: 1px dashed var(--brass-dark);
+    border-radius: 50%;
+  }
+  .seal span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6em;
+    letter-spacing: 0.12em;
+    color: var(--brass);
+    text-align: center;
+    line-height: 1.3;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2.1em, 5vw, 3.1em);
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+    color: var(--parchment);
+  }
+  .tagline {
+    font-size: 1.15em;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .rule {
+    border: none;
+    height: 1px;
+    background: var(--rule);
+    margin: 0;
+    position: relative;
+  }
+  .rule::after {
+    content: "";
+    position: absolute; left: 50%; top: -3px; transform: translateX(-50%);
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brass);
+  }
+
+  section { padding: 56px 0; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78em;
+    letter-spacing: 0.14em;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.6em;
+    color: var(--parchment);
+    margin: 0 0 20px;
+  }
+  p { color: var(--cream); }
+  p.lede { font-size: 1.05em; color: var(--parchment); }
+
+  .ledger { list-style: none; padding: 0; margin: 24px 0 0; }
+  .ledger li {
+    display: flex; gap: 18px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .ledger li:last-child { border-bottom: 1px solid var(--rule); }
+  .ledger .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82em;
+    color: var(--brass);
+    min-width: 108px;
+    padding-top: 2px;
+  }
+  .ledger .desc { flex: 1; }
+  .ledger .desc strong { color: var(--parchment); display: block; margin-bottom: 3px; }
+
+  footer { padding: 48px 0 64px; }
+  footer .rule { margin-bottom: 40px; }
+  .foot-grid {
+    display: flex; flex-wrap: wrap; gap: 32px;
+    justify-content: space-between;
+  }
+  footer h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 10px;
+  }
+  footer p, footer a { color: var(--muted); font-size: 0.95em; }
+  footer a { color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  footer a:hover { border-bottom-color: var(--brass); }
+
+  @media (max-width: 600px) {
+    .ledger li { flex-direction: column; gap: 4px; }
+  }
 </style>
 </head>
 <body>
 
-<h1>SafeDB Messaging</h1>
-<p class="tagline">WhatsApp Business Platform gateway operated by City on Mouse Publication.</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="seal"><span>CITY ON<br>MOUSE<br>· BALOTRA ·</span></div>
+    <h1>Business software, built to fit the business.</h1>
+    <p class="tagline">City on Mouse Publication builds custom accounting and operations software for trading firms — installed in Balotra, Pali, Malegaon, and other trading towns, sold once, maintained every year, and grown entirely through word of mouth.</p>
+  </div>
+</header>
 
-<ul class="links">
-  <li><a href="privacy-policy.html">Privacy Policy</a></li>
-  <li><a href="terms-of-service.html">Terms of Service</a></li>
-</ul>
+<hr class="rule">
 
-<div class="footer">
-  City on Mouse Publication<br>
-  Email: cityonmouse@gmail.com
-</div>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What the software does</div>
+    <h2>Everything a firm's accountant already tracks, in one place</h2>
+    <p class="lede">Each firm gets software built around its own ledgers and its own paperwork — not a one-size-fits-all package.</p>
+    <ul class="ledger">
+      <li>
+        <span class="tag">LEDGER</span>
+        <span class="desc"><strong>Party accounts &amp; day book</strong>Party-wise ledgers and outstanding balances — the same records a firm's accountant already keeps, moved onto the computer.</span>
+      </li>
+      <li>
+        <span class="tag">BILLING</span>
+        <span class="desc"><strong>GST-ready invoices</strong>Bill formats matching what a firm already uses, ready to print or share.</span>
+      </li>
+      <li>
+        <span class="tag">STOCK</span>
+        <span class="desc"><strong>Purchase &amp; sales entries</strong>Tied directly to stock, so a firm knows what's sitting in the godown at any time.</span>
+      </li>
+      <li>
+        <span class="tag">REPORTS</span>
+        <span class="desc"><strong>Sales, stock &amp; outstanding reports</strong>Available on demand, without waiting for the accountant to compile them by hand.</span>
+      </li>
+      <li>
+        <span class="tag">BRANCHES</span>
+        <span class="desc"><strong>Multi-branch accounts</strong>Firms with more than one location can keep branch accounts separate or combined.</span>
+      </li>
+      <li>
+        <span class="tag">MESSAGING</span>
+        <span class="desc"><strong>WhatsApp invoicing</strong>For firms that want it, invoices and payment reminders can go straight to a customer's WhatsApp from inside the software, using the firm's own WhatsApp Business Account.</span>
+      </li>
+      <li>
+        <span class="tag">CUSTOM</span>
+        <span class="desc"><strong>Built around the firm</strong>Anything particular to how a firm already works, we build the software around it — not the other way around.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How firms find us</div>
+    <h2>No marketing department — just firms telling other firms</h2>
+    <p>We started by visiting firms directly, showing the software in person, and letting the work speak for itself. Word of mouth carried it from Balotra to Pali to Malegaon, and to other trading towns since, as one firm told another. A firm pays once when the software is built for them, and an annual maintenance fee keeps it running, updated, and supported year to year.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>City on Mouse Publication</h4>
+        <p>Balotra, Rajasthan, India</p>
+        <p><a href="mailto:cityonmouse@gmail.com">cityonmouse@gmail.com</a></p>
+        <p><a href="tel:+917976468572">+91 79764 68572</a></p>
+        <p><a href="tel:+919461283267">+91 94612 83267</a></p>
+
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p><a href="terms-of-service.html">Terms of Service</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
